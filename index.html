@@ -21,7 +21,7 @@ layout: default
  </div>
  {% endif %}
 </div>
-{% if rest.size > 6 %}
+{% if rest.size >= 12 %}
 <div class="wrap"><div class="six">{% for p in rest offset:6 limit:12 %}{% include card.html post=p %}{% endfor %}</div></div>
 {% endif %}
-<div class="wrap" style="text-align:center;padding-bottom:24px"><a class="sub" href="{{ '/journal/' | relative_url }}">All stories</a></div>
+<div class="wrap" style="text-align:center;clear:both;padding:72px 0 24px"><a class="sub" href="{{ '/journal/' | relative_url }}">All stories</a></div>

@@ -6,4 +6,4 @@ A journal of extraordinary stays. Built with Jekyll and hosted on GitHub Pages.
 - Featured story on the homepage: set `slug` in `_data/featured.yml`.
 - Images go in `assets/img/`.
 
-The posts marked `sample: true` are layout samples with placeholder photos and must be removed before launch.
+Every story credits the hotel's photography. Images are removed on request.

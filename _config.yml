@@ -8,4 +8,4 @@ timezone: Europe/London
 markdown: kramdown
 exclude: [README.md, Gemfile, Gemfile.lock, vendor]
 # Shows a preview banner while sample stories are live. Set to false at launch.
-preview: true
+preview: false
