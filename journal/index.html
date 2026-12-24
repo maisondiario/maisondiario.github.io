@@ -1,0 +1,8 @@
+---
+layout: default
+title: Journal
+---
+<div class="wrap">
+ <div class="sect"><h2>Journal</h2><p>Every stay, newest first.</p></div>
+ <div class="six" style="padding-top:0">{% for p in site.posts %}{% include card.html post=p %}{% endfor %}</div>
+</div>

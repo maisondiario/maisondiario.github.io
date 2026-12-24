@@ -1,0 +1,7 @@
+<a class="card" href="{{ include.post.url | relative_url }}">
+ <span class="ph r34" style="--i:url({{ include.post.image | relative_url }})"></span>
+ <div class="kick">{{ include.post.location }}</div>
+ <h3>{{ include.post.title }}</h3>
+ <p>{{ include.post.summary }}</p>
+ <time datetime="{{ include.post.date | date: '%Y-%m-%d' }}">{{ include.post.date | date: '%d.%m.%y' }}</time>
+</a>

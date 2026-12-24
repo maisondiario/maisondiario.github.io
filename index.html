@@ -1,0 +1,27 @@
+---
+layout: default
+---
+{% assign fslug = site.data.featured.slug %}
+{% assign feat = nil %}
+{% if fslug and fslug != "" %}{% for p in site.posts %}{% if p.slug == fslug %}{% assign feat = p %}{% break %}{% endif %}{% endfor %}{% endif %}
+{% unless feat %}{% assign feat = site.posts.first %}{% endunless %}
+{% assign rest = "" | split: "" %}
+{% for p in site.posts %}{% if p.url != feat.url %}{% assign rest = rest | push: p %}{% endif %}{% endfor %}
+<div class="wrap">
+ <div class="top"></div>
+ {% if feat %}
+ <div class="feat">
+  <a class="lead card" href="{{ feat.url | relative_url }}">
+   <span class="ph r1x" style="--i:url({{ feat.image | relative_url }})"></span>
+   <div class="kick">Feature</div>
+   <h3>{{ feat.title }}</h3>
+   <p>{{ feat.summary }} {{ feat.credit }}</p>
+  </a>
+  <div class="trio">{% for p in rest limit:6 %}{% include card.html post=p %}{% endfor %}</div>
+ </div>
+ {% endif %}
+</div>
+{% if rest.size > 6 %}
+<div class="wrap"><div class="six">{% for p in rest offset:6 limit:12 %}{% include card.html post=p %}{% endfor %}</div></div>
+{% endif %}
+<div class="wrap" style="text-align:center;padding-bottom:24px"><a class="sub" href="{{ '/journal/' | relative_url }}">All stories</a></div>
