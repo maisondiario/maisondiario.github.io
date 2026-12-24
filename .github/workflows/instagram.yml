@@ -1,0 +1,38 @@
+name: Instagram publisher
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"   # every 30 minutes
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests pyyaml
+      - name: Publish approved posts that are due
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+        run: python scripts/ig_publish.py
+      - name: Record what was posted
+        if: always()
+        run: |
+          if [ -n "$(git status --porcelain _instagram)" ]; then
+            git config user.name "Maison Diario publisher"
+            git config user.email "actions@users.noreply.github.com"
+            git add _instagram
+            git commit -m "Mark Instagram posts as published"
+            git push
+          fi

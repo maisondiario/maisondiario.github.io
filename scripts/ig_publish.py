@@ -1,0 +1,110 @@
+"""Publish approved Instagram posts from _instagram/*.yml.
+
+A post file looks like:
+
+    publish_at: 2027-01-05 09:00      # Europe/London
+    status: approved                  # draft | approved | posted
+    post: ca-sagredo                  # journal slug (optional)
+    images:                           # 1 to 10 JPEGs under the site, 4:5 to 1.91:1
+      - /assets/ig/ca-sagredo-1.jpg
+    caption: |
+      ...
+
+Only files with status "approved" whose publish_at has passed are posted.
+After posting, the file is updated to status "posted" with the media id.
+"""
+import glob
+import os
+import re
+import sys
+import time
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+import requests
+import yaml
+
+GRAPH = "https://graph.instagram.com"
+SITE = os.environ.get("SITE_URL", "https://maisondiario.com").rstrip("/")
+TOKEN = os.environ.get("IG_ACCESS_TOKEN", "")
+USER = os.environ.get("IG_USER_ID", "")
+LONDON = ZoneInfo("Europe/London")
+DRY = os.environ.get("DRY_RUN") == "1"
+
+
+def api(method, path, **params):
+    params["access_token"] = TOKEN
+    r = requests.request(method, f"{GRAPH}/{path}", params=params, timeout=60)
+    if r.status_code >= 400:
+        raise RuntimeError(f"{method} {path} failed: {r.status_code} {r.text[:500]}")
+    return r.json()
+
+
+def wait_ready(container_id):
+    for _ in range(30):
+        status = api("GET", container_id, fields="status_code").get("status_code")
+        if status == "FINISHED":
+            return
+        if status in ("ERROR", "EXPIRED"):
+            raise RuntimeError(f"container {container_id} status {status}")
+        time.sleep(5)
+    raise RuntimeError(f"container {container_id} not ready in time")
+
+
+def publish(images, caption):
+    urls = [SITE + i if i.startswith("/") else i for i in images]
+    if len(urls) == 1:
+        container = api("POST", f"{USER}/media", image_url=urls[0], caption=caption)["id"]
+    else:
+        children = []
+        for u in urls[:10]:
+            cid = api("POST", f"{USER}/media", image_url=u, is_carousel_item="true")["id"]
+            wait_ready(cid)
+            children.append(cid)
+        container = api("POST", f"{USER}/media", media_type="CAROUSEL",
+                        children=",".join(children), caption=caption)["id"]
+    wait_ready(container)
+    return api("POST", f"{USER}/media_publish", creation_id=container)["id"]
+
+
+def mark_posted(path, media_id):
+    text = open(path, encoding="utf-8").read()
+    stamp = datetime.now(LONDON).strftime("%Y-%m-%d %H:%M")
+    text = re.sub(r"^status:.*$", "status: posted", text, count=1, flags=re.M)
+    text = f"posted_id: \"{media_id}\"\nposted_at: {stamp}\n" + text
+    open(path, "w", encoding="utf-8").write(text)
+
+
+def main():
+    if not DRY and not (TOKEN and USER):
+        print("IG_ACCESS_TOKEN or IG_USER_ID is not set; nothing to do.")
+        return 0
+    now = datetime.now(LONDON)
+    failures = 0
+    for path in sorted(glob.glob("_instagram/*.yml")):
+        data = yaml.safe_load(open(path, encoding="utf-8")) or {}
+        if data.get("status") != "approved":
+            continue
+        when = datetime.strptime(str(data["publish_at"]), "%Y-%m-%d %H:%M").replace(tzinfo=LONDON)
+        if when > now:
+            continue
+        images = data.get("images") or []
+        caption = (data.get("caption") or "").strip()
+        if not images:
+            print(f"{path}: no images, skipped")
+            continue
+        if DRY:
+            print(f"{path}: would post {len(images)} image(s)")
+            continue
+        try:
+            media_id = publish(images, caption)
+            mark_posted(path, media_id)
+            print(f"{path}: posted {media_id}")
+        except Exception as e:  # keep going with the other posts
+            failures += 1
+            print(f"{path}: FAILED {e}")
+    return 1 if failures else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
