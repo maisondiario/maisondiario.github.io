@@ -1,0 +1,1 @@
+<figure class="f f-{{ include.size | default: 'wide' }}"><img src="{{ include.src | relative_url }}" alt="{{ include.cap | default: page.title | escape }}" loading="lazy">{% if include.cap %}<figcaption>{{ include.cap }}</figcaption>{% endif %}</figure>

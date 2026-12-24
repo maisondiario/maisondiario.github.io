@@ -1,32 +1,28 @@
 ---
 layout: default
 ---
-<article>
- <div class="wrap">
-  <div class="st-head">
-   <div class="kick">{{ page.location }}</div>
-   <h1>{{ page.title }}</h1>
-   <p>{{ page.summary }} {{ page.credit }}</p>
-  </div>
-  <div class="body">
-   <div class="ph-col"><span class="ph r45" style="--i:url({{ page.image | relative_url }})"></span>{% if page.caption %}<div class="cap">{{ page.caption }}</div>{% endif %}</div>
-   <aside class="notes"><h4>The facts</h4><dl>
-    {% for f in page.facts %}<dt>{{ f[0] }}</dt><dd>{{ f[1] }}</dd>{% endfor %}
-   </dl></aside>
-   <div class="text">{{ content }}</div>
+<article class="ed">
+ {% assign hs = page.hero_style | default: 'full' %}
+ <div class="ed-open {{ hs }}">
+  <img src="{{ page.hero | default: page.image | relative_url }}" alt="{{ page.title }}">
+  {% if hs == 'tall' %}{% include ed-head.html %}{% endif %}
+ </div>
+ {% if page.hero_caption %}<p class="ed-hcap">{{ page.hero_caption }}</p>{% endif %}
+ {% unless hs == 'tall' %}{% include ed-head.html %}{% endunless %}
+ <div class="ed-body">
+  {{ content }}
+  {% unless page.long %}{% if page.images.size > 1 %}{% assign ia = page.images[0] %}{% assign ib = page.images[1] %}{% include pair.html a=ia b=ib %}{% endif %}{% endunless %}
+  {% if page.facts %}
+  <aside class="ed-facts"><h4>The facts</h4><dl>
+   {% for f in page.facts %}<div><dt>{{ f[0] }}</dt><dd>{{ f[1] }}</dd></div>{% endfor %}
+  </dl></aside>
+  {% endif %}
+  <div class="ed-end">
+   <p>{{ page.credit }}</p>
+   {% if page.hotel_url %}<p>Visit the hotel: <a href="{{ page.hotel_url }}">{{ page.hotel_url | remove: 'https://' | remove: 'http://' | remove: 'www.' }}</a></p>{% endif %}
   </div>
  </div>
- {% if page.images.size > 1 %}
- <div class="dip">{% for i in page.images limit:2 %}<span class="ph" style="--i:url({{ i | relative_url }})"></span>{% endfor %}</div>
- {% endif %}
  <div class="wrap">
-  {% if page.quote or page.images.size > 2 %}
-  <div class="pair">
-   <div>{% if page.quote %}<p class="pull">“{{ page.quote }}”</p>{% endif %}</div>
-   <div>{% if page.images[2] %}<span class="ph r32" style="--i:url({{ page.images[2] | relative_url }})"></span>{% endif %}</div>
-  </div>
-  {% endif %}
-  <div class="end">{% if page.hotel_url %}<span>Visit the hotel: <a href="{{ page.hotel_url }}">{{ page.hotel_url | remove: 'https://' | remove: 'http://' | remove: 'www.' }}</a></span>{% endif %}<span>{{ page.photo_credit | default: 'Photography courtesy of the hotel.' }}</span></div>
   <div class="rel">More stays</div>
   <div class="six">{% assign n = 0 %}{% for p in site.posts %}{% if p.url != page.url and n < 6 %}{% include card.html post=p %}{% assign n = n | plus: 1 %}{% endif %}{% endfor %}</div>
  </div>
