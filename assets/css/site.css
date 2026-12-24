@@ -145,3 +145,4 @@ a.sub{display:inline-block;font:400 12.5px Jost,Arial,sans-serif}
  .ed-open.full img{height:64vh}
  .pull{margin:56px 0}.f-inset{width:100%}.ed-facts dl{grid-template-columns:1fr}
 }
+.f-full img{max-height:92vh;object-fit:cover}
