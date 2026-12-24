@@ -5,7 +5,7 @@ location: "Amalfi Coast"
 summary: "Mid-century Italian design, ninety metres above the sea at Conca dei Marini."
 image: /assets/img/hotels/borgo-1.webp
 images: [/assets/img/hotels/borgo-2.webp]
-credit: "Words by Maison Diario. Photography courtesy of Borgo Santandrea."
+credit: "Words by Jamie Noise. Photography courtesy of Borgo Santandrea."
 photo_credit: "Photography courtesy of Borgo Santandrea."
 facts:
   "Where": "Conca dei Marini, Amalfi Coast"

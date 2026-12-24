@@ -5,7 +5,7 @@ location: "Positano"
 summary: "A family house on the hill, and a dining room lit by four hundred candles."
 image: /assets/img/hotels/sirenuse-1.webp
 images: [/assets/img/hotels/sirenuse-2.webp, /assets/img/hotels/sirenuse-3.webp]
-credit: "Words by Maison Diario. Photography courtesy of Le Sirenuse."
+credit: "Words by Jamie Noise. Photography courtesy of Le Sirenuse."
 photo_credit: "Photography courtesy of Le Sirenuse."
 facts:
   "Where": "Positano, Amalfi Coast"

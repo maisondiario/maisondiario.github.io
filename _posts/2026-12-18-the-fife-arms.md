@@ -7,7 +7,7 @@ summary: "A Victorian coaching inn in the Cairngorms, reimagined as a Highland h
 image: /assets/img/hotels/fife-1.webp
 hero_style: tall
 images: [/assets/img/hotels/fife-2.webp, /assets/img/hotels/fife-5.webp]
-credit: "Words by Maison Diario. Photography courtesy of The Fife Arms."
+credit: "Words by Jamie Noise. Photography courtesy of The Fife Arms."
 facts:
   "Where": "Braemar, Cairngorms National Park, near Balmoral and the River Dee"
   "Owners": "Iwan and Manuela Wirth"

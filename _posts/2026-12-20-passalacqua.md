@@ -6,7 +6,7 @@ location: "Lake Como, Italy"
 summary: "An eighteenth-century villa on the western shore of Lake Como, where Bellini composed an opera and Churchill came to stay, restored by one family and opened to guests in 2022."
 image: /assets/img/hotels/passalacqua-5.webp
 images: [/assets/img/hotels/passalacqua-1.webp, /assets/img/hotels/passalacqua-3.webp]
-credit: "Words by Maison Diario. Photography courtesy of Passalacqua."
+credit: "Words by Jamie Noise. Photography courtesy of Passalacqua."
 facts:
   "Where": "Moltrasio, Lake Como"
   "Built": "Late 18th century"

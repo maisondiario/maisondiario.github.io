@@ -6,7 +6,7 @@ location: "Lot Valley, France"
 summary: "The former summer residence of the Count-Bishops of Cahors has watched over the Lot since the thirteenth century. Now it keeps thirty rooms, a cellar cut into the rock and some of the finest Malbec in France."
 image: /assets/img/hotels/mercues-2.webp
 images: [/assets/img/hotels/mercues-1.webp, /assets/img/hotels/mercues-4.webp]
-credit: "Words by Maison Diario. Photography courtesy of Château de Mercuès."
+credit: "Words by Jamie Noise. Photography courtesy of Château de Mercuès."
 facts:
   "Where": "Mercuès, near Cahors, Occitanie"
   "History": "Summer residence of the Count-Bishops of Cahors; standing since the 13th century"

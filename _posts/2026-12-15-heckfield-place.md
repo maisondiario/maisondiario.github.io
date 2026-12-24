@@ -5,7 +5,7 @@ location: "Hampshire"
 summary: "A Georgian house an hour from London, with its own organic farm and a cinema."
 image: /assets/img/hotels/heckfield-1.webp
 images: [/assets/img/hotels/heckfield-2.webp, /assets/img/hotels/heckfield-3.webp]
-credit: "Words by Maison Diario. Photography courtesy of Heckfield Place."
+credit: "Words by Jamie Noise. Photography courtesy of Heckfield Place."
 photo_credit: "Photography courtesy of Heckfield Place."
 facts:
   "Where": "Hampshire, an hour from London"

@@ -115,6 +115,8 @@ a.sub{display:inline-block;font:400 12.5px Jost,Arial,sans-serif}
 .ed-stand{font:italic 300 clamp(17px,1.5vw,19px)/1.6 'Source Serif 4',Georgia,serif;max-width:54ch;margin:0 auto}
 .ed-by{margin-top:28px;font:300 10px Jost,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
 .ed-body{max-width:660px;margin:0 auto;padding:0 24px clamp(40px,5vw,64px)}
+.ed-open.tall+.ed-body,.ed-hcap+.ed-body{padding-top:clamp(64px,8vw,112px)}
+.ed-head+.ed-body{padding-top:clamp(8px,1.5vw,24px)}
 .ed-body>p{font-size:16.5px;line-height:1.82;margin:0 0 1.45em}
 .ed-body>p:first-of-type::first-letter{font-size:4.1em;float:left;line-height:.8;padding:7px 10px 0 0;font-weight:300}
 .ed-body h2{font:italic 300 clamp(24px,2.4vw,30px)/1.25 'Source Serif 4',Georgia,serif;text-align:center;margin:72px 0 30px}

@@ -5,7 +5,7 @@ location: "Rome"
 summary: "A Roman hotel since 1925, two streets from Piazza del Popolo."
 image: /assets/img/hotels/locarno-1.webp
 images: [/assets/img/hotels/locarno-2.webp]
-credit: "Words by Maison Diario. Photography courtesy of Hotel Locarno."
+credit: "Words by Jamie Noise. Photography courtesy of Hotel Locarno."
 photo_credit: "Photography courtesy of Hotel Locarno."
 facts:
   "Where": "Via della Penna, near Piazza del Popolo"

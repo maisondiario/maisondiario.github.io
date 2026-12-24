@@ -5,7 +5,7 @@ location: "Rome"
 summary: "Seventeen rooms behind an ivy-covered doorway in Campo Marzio."
 image: /assets/img/hotels/vilon-1.webp
 images: []
-credit: "Words by Maison Diario. Photography courtesy of Hotel Vilòn."
+credit: "Words by Jamie Noise. Photography courtesy of Hotel Vilòn."
 photo_credit: "Photography courtesy of Hotel Vilòn."
 facts:
   "Where": "Via dell’Arancio, Campo Marzio"

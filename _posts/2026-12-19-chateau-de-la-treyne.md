@@ -6,7 +6,7 @@ location: "Dordogne Valley, France"
 summary: "A fourteenth-century castle on a bend of the Dordogne, with red damask bedrooms, a Louis XIII salon lit by candles, and a terrace that seems to float above the river."
 image: /assets/img/hotels/treyne-2.webp
 images: [/assets/img/hotels/treyne-1.webp, /assets/img/hotels/treyne-6.webp]
-credit: "Words by Maison Diario. Photography courtesy of Château de la Treyne."
+credit: "Words by Jamie Noise. Photography courtesy of Château de la Treyne."
 facts:
   "Where": "Lacave, Lot, on the Dordogne"
   "Built": "14th century"

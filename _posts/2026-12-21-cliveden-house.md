@@ -6,7 +6,7 @@ location: "Buckinghamshire, England"
 summary: "Built for pleasure by a seventeenth-century duke, rebuilt by Charles Barry and made famous by the Astors, Cliveden has been a hotel since 1985. Few houses in England have seen more."
 image: /assets/img/hotels/cliveden-9.webp
 images: [/assets/img/hotels/cliveden-12.webp, /assets/img/hotels/cliveden-2.webp]
-credit: "Words by Maison Diario. Photography courtesy of Cliveden House."
+credit: "Words by Jamie Noise. Photography courtesy of Cliveden House."
 facts:
   "Where": "Taplow, above the Thames, near Maidenhead"
   "First house": "1666, for the 2nd Duke of Buckingham"

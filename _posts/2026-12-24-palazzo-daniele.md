@@ -7,7 +7,7 @@ summary: "At the very tip of Italy's heel, a nineteenth-century family palazzo k
 image: /assets/img/hotels/daniele-6.webp
 hero_style: tall
 images: [/assets/img/hotels/daniele-1.webp, /assets/img/hotels/daniele-8.webp]
-credit: "Words by Maison Diario. Photography courtesy of Palazzo Daniele."
+credit: "Words by Jamie Noise. Photography courtesy of Palazzo Daniele."
 facts:
   "Where": "Gagliano del Capo, Salento, Puglia"
   "The house": "A nineteenth-century aristocratic palazzo"

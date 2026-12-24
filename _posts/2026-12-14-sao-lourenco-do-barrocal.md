@@ -5,7 +5,7 @@ location: "Alentejo, Portugal"
 summary: "A two-hundred-year-old farming estate, rebuilt as a quiet village by Eduardo Souto de Moura."
 image: /assets/img/hotels/barrocal-1.webp
 images: [/assets/img/hotels/barrocal-2.webp]
-credit: "Words by Maison Diario. Photography courtesy of São Lourenço do Barrocal."
+credit: "Words by Jamie Noise. Photography courtesy of São Lourenço do Barrocal."
 photo_credit: "Photography courtesy of São Lourenço do Barrocal."
 facts:
   "Where": "Near Monsaraz, Alentejo"
