@@ -45,7 +45,7 @@ The piano nobile is a sequence of rooms best described by their ceilings. In the
 
 {% include fig.html src="/assets/img/hotels/sagredo-ig-14.webp" size="wide" cap="The Music Ballroom, frescoed by Gaspare Diziani, laid out for yoga." %}
 
-{% include fig.html src="/assets/img/hotels/sagredo-ig-20.webp" size="inset" cap="Frescoes in the breakfast room." %}
+{% include fig.html src="/assets/img/hotels/sagredo-ig-20.webp" size="inset" cap="Gilded stucco in the breakfast room." %}
 
 What I love is that none of this has been roped off. Tables are laid for dinner under these ceilings. People walk across mosaic floors that have been walked on for three hundred years. It is a museum that refuses to behave like one.
 
