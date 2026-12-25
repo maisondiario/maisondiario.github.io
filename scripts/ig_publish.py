@@ -76,10 +76,30 @@ def mark_posted(path, media_id):
     open(path, "w", encoding="utf-8").write(text)
 
 
+def check_account():
+    """Record whether the token reaches the account, in a file Claude can read.
+
+    Only rewritten when the result changes, so it does not create a commit every run.
+    """
+    try:
+        name = api("GET", USER, fields="username").get("username", "?")
+        status = f"connected: @{name}\n"
+    except Exception as e:
+        status = "error: " + str(e).replace(TOKEN, "***")[:400] + "\n"
+    path = "_instagram/account-status.txt"
+    old = open(path).read() if os.path.exists(path) else ""
+    if old != status:
+        open(path, "w").write(status)
+    print(status.strip())
+    return status.startswith("connected")
+
+
 def main():
     if not DRY and not (TOKEN and USER):
         print("IG_ACCESS_TOKEN or IG_USER_ID is not set; nothing to do.")
         return 0
+    if not DRY and not check_account():
+        return 1
     now = datetime.now(LONDON)
     failures = 0
     for path in sorted(glob.glob("_instagram/*.yml")):
