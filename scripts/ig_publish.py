@@ -24,10 +24,11 @@ from zoneinfo import ZoneInfo
 import requests
 import yaml
 
-GRAPH = "https://graph.instagram.com"
 SITE = os.environ.get("SITE_URL", "https://maisondiario.com").rstrip("/")
-TOKEN = os.environ.get("IG_ACCESS_TOKEN", "")
-USER = os.environ.get("IG_USER_ID", "")
+TOKEN = os.environ.get("IG_ACCESS_TOKEN", "").strip()
+# Instagram-login tokens start with "IG"; Facebook/system-user tokens use the Graph API host.
+GRAPH = "https://graph.instagram.com" if TOKEN.startswith("IG") else "https://graph.facebook.com/v23.0"
+USER = os.environ.get("IG_USER_ID", "").strip()
 LONDON = ZoneInfo("Europe/London")
 DRY = os.environ.get("DRY_RUN") == "1"
 

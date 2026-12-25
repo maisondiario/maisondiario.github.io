@@ -9,9 +9,12 @@ import sys
 
 import requests
 
-token = os.environ.get("IG_ACCESS_TOKEN", "")
+token = os.environ.get("IG_ACCESS_TOKEN", "").strip()
 if not token:
     print("IG_ACCESS_TOKEN is not set; nothing to do.")
+    sys.exit(0)
+if not token.startswith("IG"):
+    print("System-user token: it does not expire, so there is nothing to renew.")
     sys.exit(0)
 r = requests.get("https://graph.instagram.com/refresh_access_token",
                  params={"grant_type": "ig_refresh_token", "access_token": token}, timeout=60)
