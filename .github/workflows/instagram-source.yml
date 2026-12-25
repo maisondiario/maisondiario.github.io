@@ -1,0 +1,41 @@
+name: Instagram image sourcing
+
+on:
+  workflow_dispatch:
+    inputs:
+      usernames:
+        description: "Instagram usernames to fetch, separated by spaces"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram
+  cancel-in-progress: false
+
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Fetch recent photos
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          USERNAMES: ${{ inputs.usernames }}
+        run: python scripts/ig_source.py "$USERNAMES"
+      - name: Save them to the repo
+        if: always()
+        run: |
+          if [ -n "$(git status --porcelain _ig_source)" ]; then
+            git config user.name "Maison Diario publisher"
+            git config user.email "actions@users.noreply.github.com"
+            git add _ig_source
+            git commit -m "Source Instagram images"
+            git pull --rebase && git push
+          fi
