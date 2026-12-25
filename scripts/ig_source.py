@@ -29,6 +29,12 @@ def fetch(username):
                                                  "access_token": TOKEN}, timeout=60)
     if r.status_code >= 400:
         msg = r.text.replace(TOKEN, "***")[:600]
+        try:  # which permissions the token carries, to see what is missing
+            d = requests.get(f"{GRAPH}/debug_token", params={"input_token": TOKEN, "access_token": TOKEN},
+                             timeout=60).json().get("data", {})
+            msg += f" | token scopes: {', '.join(d.get('scopes', []))} | type: {d.get('type')}"
+        except Exception:
+            pass
         open(os.path.join(out, "status.txt"), "w").write(f"error: {r.status_code} {msg}\n")
         print(username, "error", r.status_code, msg)
         return False
