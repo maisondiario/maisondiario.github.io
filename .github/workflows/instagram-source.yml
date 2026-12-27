@@ -5,7 +5,12 @@ on:
     inputs:
       usernames:
         description: "Instagram usernames to fetch, separated by spaces"
-        required: true
+        required: false
+        default: ""
+      posts:
+        description: "Instagram post links to fetch, separated by spaces"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -28,7 +33,12 @@ jobs:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           USERNAMES: ${{ inputs.usernames }}
-        run: python scripts/ig_source.py "$USERNAMES"
+          POSTS: ${{ inputs.posts }}
+        run: |
+          status=1
+          if [ -n "$USERNAMES" ]; then python scripts/ig_source.py "$USERNAMES" && status=0; fi
+          if [ -n "$POSTS" ]; then python scripts/ig_fetch_posts.py "$POSTS" && status=0; fi
+          exit $status
       - name: Save them to the repo
         if: always()
         run: |
