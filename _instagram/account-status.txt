@@ -1,1 +1,1 @@
-connected: @extraordinary_address
+connected: @maison.diario
