@@ -2,7 +2,7 @@
 
 A post file looks like:
 
-    publish_at: 2027-01-05 09:00      # Europe/London
+    publish_at: 2027-01-05 18:00      # Europe/London (default slot 18:00)
     status: approved                  # draft | approved | posted
     post: ca-sagredo                  # journal slug (optional)
     images:                           # 1 to 10 JPEGs under the site, 4:5 to 1.91:1
