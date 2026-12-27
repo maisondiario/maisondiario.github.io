@@ -1,0 +1,1 @@
+error: @jamiebeck.co: {"error":{"message":"(#10) Application does not have permission for this action","code":10,"type":"OAuthException","fbtrace_id":"ACnMTFQaP6Vhhx3XR8GBs5b"}}
