@@ -15,7 +15,7 @@ layout: default
    <span class="ph r1x" style="--i:url({{ feat.image | relative_url }})"></span>
    <div class="kick">Feature</div>
    <h3>{{ feat.title }}</h3>
-   <p>{{ feat.summary }} {{ feat.credit }}</p>
+   <p>{{ feat.summary }}</p>
   </a>
   <div class="trio">{% for p in rest limit:6 %}{% include card.html post=p %}{% endfor %}</div>
  </div>
