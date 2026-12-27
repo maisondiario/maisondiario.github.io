@@ -94,6 +94,16 @@ def check_account():
     return status.startswith("connected")
 
 
+def publish_article(slug):
+    """Make the matching journal article live (published: false -> true)."""
+    for path in glob.glob(f"_posts/*-{slug}.md"):
+        text = open(path, encoding="utf-8").read()
+        new = re.sub(r"^published: false$", "published: true", text, count=1, flags=re.M)
+        if new != text:
+            open(path, "w", encoding="utf-8").write(new)
+            print(f"{path}: article published")
+
+
 def main():
     if not DRY and not (TOKEN and USER):
         print("IG_ACCESS_TOKEN or IG_USER_ID is not set; nothing to do.")
@@ -120,6 +130,8 @@ def main():
         try:
             media_id = publish(images, caption)
             mark_posted(path, media_id)
+            if data.get("post"):
+                publish_article(data["post"])
             print(f"{path}: posted {media_id}")
         except Exception as e:  # keep going with the other posts
             failures += 1
