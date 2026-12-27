@@ -5,7 +5,6 @@ title: "Palazzo Daniele"
 location: "Salento, Puglia"
 summary: "At the very tip of Italy's heel, a nineteenth-century family palazzo keeps its frescoes, its mosaic floors and its silence, and lets almost nothing else in."
 image: /assets/img/hotels/daniele-6.webp
-hero_style: tall
 images: [/assets/img/hotels/daniele-1.webp, /assets/img/hotels/daniele-8.webp]
 credit: "Words by Jamie Noise. Photography courtesy of Palazzo Daniele."
 facts:

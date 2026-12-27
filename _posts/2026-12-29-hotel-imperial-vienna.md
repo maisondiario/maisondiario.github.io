@@ -2,7 +2,6 @@
 layout: post
 long: true
 published: false
-hero_style: tall
 title: "Hotel Imperial"
 location: "Vienna, Austria"
 summary: "A duke's palace on the Ringstrasse that became a hotel in 1873 and never quite stopped behaving like a palace. Notes on the Royal Suite, in yellow silk, black and gold."

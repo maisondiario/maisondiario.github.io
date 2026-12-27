@@ -2,7 +2,6 @@
 layout: post
 long: true
 published: false
-hero_style: tall
 title: "Wolterton Hall"
 location: "Norfolk, England"
 summary: "A Palladian house built for Horatio Walpole, scarred by fire in 1952 and coaxed back to life since 2016. A bath carved like a Roman ruin, and walls the green of a hedge at dusk."

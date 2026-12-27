@@ -5,7 +5,6 @@ title: "Château de Bagnols"
 location: "Beaujolais, France"
 summary: "A thirteenth-century fortress of golden stone, with a drawbridge, painted walls and a hall that has watched eight centuries go by. On restoration as an act of love."
 image: /assets/img/hotels/bagnols-1.webp
-hero_style: tall
 images: [/assets/img/hotels/bagnols-2.webp, /assets/img/hotels/bagnols-6.webp]
 credit: "Words by Jamie Noise. Photography courtesy of Château de Bagnols."
 facts:

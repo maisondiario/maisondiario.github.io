@@ -5,7 +5,6 @@ title: "The Fife Arms"
 location: "Braemar, Scotland"
 summary: "A Victorian coaching inn in the Cairngorms, reimagined as a Highland house of tartan, carved wood and firelight, with a Picasso in the drawing room and sixteen thousand works of art on its walls."
 image: /assets/img/hotels/fife-1.webp
-hero_style: tall
 images: [/assets/img/hotels/fife-2.webp, /assets/img/hotels/fife-5.webp]
 credit: "Words by Jamie Noise. Photography courtesy of The Fife Arms."
 facts:

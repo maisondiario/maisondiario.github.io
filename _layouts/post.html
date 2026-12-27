@@ -2,7 +2,7 @@
 layout: default
 ---
 <article class="ed">
- {% assign hs = page.hero_style | default: 'full' %}
+ {% assign hs = 'tall' %}
  <div class="ed-open {{ hs }}">
   <img src="{{ page.hero | default: page.image | relative_url }}" alt="{{ page.title }}">
   {% if hs == 'tall' %}{% include ed-head.html %}{% endif %}
