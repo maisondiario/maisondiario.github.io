@@ -1,1 +1,0 @@
-error: @hoellenrose: {"error":{"message":"(#10) Application does not have permission for this action","code":10,"type":"OAuthException","fbtrace_id":"AvGqyCdcQEZyZ4r6bQeX3Kc"}}
