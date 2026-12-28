@@ -17,10 +17,13 @@
 {% if site.preview %}<div class="demo">Preview. These sample stories and photographs show the layout only. The journal launches soon.</div>{% endif %}
 <header>
  <div class="wrap">
-  <nav><button class="sub" id="subBtn" type="button">Subscribe</button><a href="{{ '/journal/' | relative_url }}">Journal</a><a class="hide" href="{{ site.instagram }}">Instagram</a></nav>
+  <div class="left">
+   <button type="button" class="burger" id="menuBtn" aria-label="Menu" aria-controls="menu" aria-expanded="false"><svg width="22" height="12" viewBox="0 0 22 12" stroke="currentColor" stroke-width="1.4"><path d="M0 1h22M0 6h22M0 11h22"/></svg></button>
+   <nav><a href="{{ '/journal/' | relative_url }}">Journal</a><a href="{{ site.instagram }}">Instagram</a></nav>
+  </div>
   <a class="mark" href="{{ '/' | relative_url }}" aria-label="Maison Diario, home">Maison Diario</a>
   <div class="tools">
-   <button type="button" id="menuBtn" aria-label="Menu" aria-expanded="false"><svg width="22" height="12" viewBox="0 0 22 12" stroke="currentColor" stroke-width="1.4"><path d="M0 1h22M0 6h22M0 11h22"/></svg></button>
+   <button class="sub" id="subBtn" type="button">Subscribe</button>
   </div>
  </div>
  <div class="menu" id="menu" hidden>
@@ -40,9 +43,10 @@
 </footer>
 <script>
 {
-const s=document.getElementById('subBtn');s.addEventListener('click',()=>{s.textContent='Coming soon'});
+const s=document.getElementById('subBtn');s.addEventListener('click',()=>{s.textContent=matchMedia('(max-width:600px)').matches?'Soon':'Coming soon'});
 const b=document.getElementById('menuBtn'),m=document.getElementById('menu');
 b.addEventListener('click',()=>{const o=m.hidden;m.hidden=!o;b.setAttribute('aria-expanded',o)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden){m.hidden=true;b.setAttribute('aria-expanded',false);b.focus()}});
 }
 </script>
 </body>
