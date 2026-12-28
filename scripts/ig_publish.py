@@ -10,6 +10,7 @@ A post file looks like:
     caption: |
       ...
 
+A carousel can mix photos with MP4 clips (H.264 and AAC, cropped to 4:5).
 For a reel, use these two fields instead of images:
 
     video: /assets/ig/ca-sagredo.mp4         # MP4, H.264 and AAC, 9:16
@@ -66,8 +67,10 @@ def publish(images, caption):
     else:
         children = []
         for u in urls[:10]:
-            cid = api("POST", f"{USER}/media", image_url=u, is_carousel_item="true")["id"]
-            wait_ready(cid)
+            is_video = u.lower().endswith(".mp4")
+            media = {"media_type": "VIDEO", "video_url": u} if is_video else {"image_url": u}
+            cid = api("POST", f"{USER}/media", is_carousel_item="true", **media)["id"]
+            wait_ready(cid, tries=120 if is_video else 30)
             children.append(cid)
         container = api("POST", f"{USER}/media", media_type="CAROUSEL",
                         children=",".join(children), caption=caption)["id"]
