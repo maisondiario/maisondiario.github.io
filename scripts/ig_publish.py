@@ -10,6 +10,11 @@ A post file looks like:
     caption: |
       ...
 
+For a reel, use these two fields instead of images:
+
+    video: /assets/ig/ca-sagredo.mp4         # MP4, H.264 and AAC, 9:16
+    cover: /assets/ig/ca-sagredo-cover.jpg   # optional JPEG, 9:16
+
 Only files with status "approved" whose publish_at has passed are posted.
 After posting, the file is updated to status "posted" with the media id.
 """
@@ -43,8 +48,8 @@ def api(method, path, **params):
     return r.json()
 
 
-def wait_ready(container_id):
-    for _ in range(30):
+def wait_ready(container_id, tries=30):
+    for _ in range(tries):
         status = api("GET", container_id, fields="status_code").get("status_code")
         if status == "FINISHED":
             return
@@ -67,6 +72,16 @@ def publish(images, caption):
         container = api("POST", f"{USER}/media", media_type="CAROUSEL",
                         children=",".join(children), caption=caption)["id"]
     wait_ready(container)
+    return api("POST", f"{USER}/media_publish", creation_id=container)["id"]
+
+
+def publish_reel(video, cover, caption):
+    full = lambda p: SITE + p if p.startswith("/") else p
+    params = {"media_type": "REELS", "video_url": full(video), "caption": caption, "share_to_feed": "true"}
+    if cover:
+        params["cover_url"] = full(cover)
+    container = api("POST", f"{USER}/media", **params)["id"]
+    wait_ready(container, tries=120)  # video takes longer to process: allow 10 minutes
     return api("POST", f"{USER}/media_publish", creation_id=container)["id"]
 
 
@@ -127,14 +142,15 @@ def main():
             time.sleep(wait)
         images = data.get("images") or []
         caption = (data.get("caption") or "").strip()
-        if not images:
-            print(f"{path}: no images, skipped")
+        video = data.get("video")
+        if not images and not video:
+            print(f"{path}: no images or video, skipped")
             continue
         if DRY:
-            print(f"{path}: would post {len(images)} image(s)")
+            print(f"{path}: would post " + ("a reel" if video else f"{len(images)} image(s)"))
             continue
         try:
-            media_id = publish(images, caption)
+            media_id = publish_reel(video, data.get("cover"), caption) if video else publish(images, caption)
             mark_posted(path, media_id)
             if data.get("post"):
                 publish_article(data["post"])
