@@ -31,6 +31,8 @@ GRAPH = "https://graph.instagram.com" if TOKEN.startswith("IG") else "https://gr
 USER = os.environ.get("IG_USER_ID", "").strip()
 LONDON = ZoneInfo("Europe/London")
 DRY = os.environ.get("DRY_RUN") == "1"
+# GitHub often starts scheduled runs late, so a run up to 35 minutes early waits for the slot.
+EARLY_WINDOW = 35 * 60
 
 
 def api(method, path, **params):
@@ -117,8 +119,12 @@ def main():
         if data.get("status") != "approved":
             continue
         when = datetime.strptime(str(data["publish_at"]), "%Y-%m-%d %H:%M").replace(tzinfo=LONDON)
-        if when > now:
+        wait = (when - datetime.now(LONDON)).total_seconds()
+        if wait > EARLY_WINDOW:
             continue
+        if wait > 0 and not DRY:  # due soon: wait so it goes out on the minute
+            print(f"{path}: waiting {int(wait)}s until {when:%H:%M}")
+            time.sleep(wait)
         images = data.get("images") or []
         caption = (data.get("caption") or "").strip()
         if not images:
