@@ -4,6 +4,7 @@ on:
   schedule:
     - cron: "*/30 * * * *"   # every 30 minutes
     - cron: "25 16,17 * * *" # early start for the 18:00 London slot (BST and GMT)
+    - cron: "55 10,11 * * *" # early start for the 12:30 London slot (BST and GMT)
   workflow_dispatch:
 
 permissions:
