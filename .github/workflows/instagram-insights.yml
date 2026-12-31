@@ -1,0 +1,37 @@
+name: Instagram insights
+# Reads the numbers for our own posts. Run by hand. The result is encrypted, since logs are public.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests
+      - env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+        run: |
+          python scripts/ig_insights.py
+          cat > /tmp/k.pub <<'KEY'
+          -----BEGIN PUBLIC KEY-----
+          MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAmTBNJ5k3JQLWc0V8s5E2
+          HR0czpSNN9f2SrOLIX0FZ9z0krd/Tb3Phxp0t9evSLk3Q0zLTHrVvNrzPDRT5f0X
+          06Bg7SeN0qcsV3cr7LczhCniqxeTVXGqoy5KOX5Q2+um3BDFujNftR34umVUp13s
+          UrHAuY5yxh0RF1y0GDBmyawsSiGMyfwWiHJn8PrIueHiIqga+rNt6/oCwVJa+1rL
+          efUylDeYC/cGh63/K9xUcVriTgAZDX0VDTNuYjo2TRk9B1babmJ2VOa85W6k2N3f
+          DyJcV2WRnb1M+usIFD6Xx+Dycmtuxx5OkJUg9OSLssob4JIe4lD+c3TaBFG0H3L/
+          MNZQqnH+xEZfhFAfPkw3XcvdnslX23XLHBeef7Ov2E7EZHVpWvAD47IORkV/RBRK
+          AjfSTXQh5DWAw9VryGQyKypOt66uVsHHYC6QOnpOUyY1zoor0QU9nn7ZyjQqaoe0
+          kiIzPiL/iQvyV0xzWVyXhB1gly5fdhT4BPjgY9aA0yCzAgMBAAE=
+          -----END PUBLIC KEY-----
+          KEY
+          P=$(openssl rand -hex 32)
+          echo "::add-mask::$P"
+          echo "KEY64 $(printf %s "$P" | openssl pkeyutl -encrypt -pubin -inkey /tmp/k.pub -pkeyopt rsa_padding_mode:oaep | base64 -w0)"
+          echo "DATA64 $(gzip -c /tmp/insights.json | openssl enc -aes-256-cbc -pbkdf2 -pass pass:"$P" | base64 -w0)"
