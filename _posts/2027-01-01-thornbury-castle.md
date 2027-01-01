@@ -1,7 +1,7 @@
 ---
 layout: post
 long: true
-published: false
+published: true
 title: "Thornbury Castle"
 location: "Gloucestershire, England"
 summary: "A Tudor castle begun in 1511 by a duke who lost his head before it was finished. Henry VIII took it, then came to stay. On amber windows, heavy curtains and the danger of good taste."
